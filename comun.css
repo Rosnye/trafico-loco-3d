@@ -1,0 +1,39 @@
+:root{--principal:#8ef04f;--sombra:#3f9a26;--tinta:#1b1230;--crema:#fff6e0;--oro:#ffd23f;--rojo:#ff4d6d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0c0817;color:var(--crema);
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#escena{position:absolute;left:50%;top:0;transform:translateX(-50%);overflow:hidden;background:var(--tinta)}
+canvas{display:block;touch-action:none}
+.capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 20px);text-align:center}
+.oculto{display:none!important}
+.velo{background:rgba(14,8,30,.84)}
+h1{font-size:clamp(36px,12vw,52px);line-height:.95;font-weight:900;color:var(--principal);letter-spacing:-1px;
+  text-shadow:0 4px 0 var(--sombra),0 8px 18px rgba(0,0,0,.5)}
+h1 span{display:block;color:var(--crema);text-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.5)}
+h2{font-size:30px;font-weight:900;line-height:1.1}
+button{font:inherit;font-weight:900;border:0;cursor:pointer;color:var(--tinta);border-radius:18px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.btn{background:var(--principal);box-shadow:0 5px 0 var(--sombra);font-size:22px;padding:14px 20px;width:min(240px,100%)}
+.btn.sec{background:var(--crema);box-shadow:0 5px 0 #b8a98a;font-size:17px;padding:11px 18px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sombra)}
+.btn:disabled{opacity:.45}
+.hueco{height:min(150px,19vh);flex:none}
+.datos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dato{background:rgba(0,0,0,.38);border-radius:14px;padding:8px 14px;font-weight:800;font-size:15px}
+.dato b{color:var(--oro);font-size:19px}
+.ayuda{font-size:14px;line-height:1.45;opacity:.85;max-width:290px}
+.portal{color:var(--crema);opacity:.7;font-size:14px;font-weight:800;text-decoration:none;padding:6px 10px}
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;
+  display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.marcador{font-size:34px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.45);line-height:1;font-variant-numeric:tabular-nums}
+.sub{font-size:16px;font-weight:900;color:var(--oro);text-shadow:0 2px 0 rgba(0,0,0,.5);margin-top:4px}
+.iconos{display:flex;gap:8px;pointer-events:auto}
+.icono{width:44px;height:44px;border-radius:14px;background:rgba(0,0,0,.42);color:var(--crema);font-size:19px;display:grid;place-items:center}
+.esquina{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px)}
+.puntaje{font-size:76px;font-weight:900;line-height:1;color:var(--oro);text-shadow:0 5px 0 #a8750a}
+.record{background:var(--rojo);color:#fff;font-weight:900;border-radius:99px;padding:6px 16px;transform:rotate(-3deg)}
+@media (max-height:600px){ .capa{gap:8px} .puntaje{font-size:56px} .hueco{height:12vh} }
+#lienzo3d,#lienzo{position:absolute;left:0;top:0}
+#lienzo3d{pointer-events:none}
